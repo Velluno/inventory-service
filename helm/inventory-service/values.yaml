@@ -1,0 +1,22 @@
+replicaCount: 1
+image:
+  repository: docker.io/lazycomputing/inventory-service
+  tag: ""
+  pullPolicy: IfNotPresent
+database:
+  # Existing Kubernetes Secret containing url, username and password keys.
+  secretName: inventory-service-database
+service:
+  port: 8080
+ingress:
+  enabled: false
+  className: nginx
+  host: velluno.solobit.nl
+  path: /api/v1/inventory
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: "1"
+    memory: 512Mi
